@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GalleryAvalonia.PaintingDisplay">
+    <Grid>
+	  <Grid.RowDefinitions>
+        <RowDefinition/>
+        <RowDefinition/>
+        <RowDefinition/>
+        <RowDefinition/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition/>
+        <ColumnDefinition/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+
+      <Label Content="Name:" Grid.Row="0"/>
+      <Label Content="Creator:" Grid.Row="1"/>
+      <Label Content="Condition:" Grid.Row="2"/>
+      <Label Content="Price:" Grid.Row="3"/>
+      <Label Content="{Binding Name}" Grid.Row="0" Grid.Column="1"/>
+      <Label Content="{Binding Creator}" Grid.Row="1" Grid.Column="1"/>
+      <Label Content="{Binding Condition}" Grid.Row="2" Grid.Column="1"/>
+      <Label Content="{Binding Price}" Grid.Row="3" Grid.Column="1"/>
+      <Image Source="{Binding CardImage}" Grid.Row="0" Grid.RowSpan="4" Grid.Column="2"/>
+    </Grid>
+</UserControl>

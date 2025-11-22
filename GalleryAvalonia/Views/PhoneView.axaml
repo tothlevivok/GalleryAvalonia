@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="800"
+             x:Class="GalleryAvalonia.PhoneView"
+             xmlns:local="clr-namespace:GalleryAvalonia">
+    <Grid>
+        <Grid.RowDefinitions>
+             <RowDefinition Height="0.5*"/>
+             <RowDefinition Height="0.5*"/>
+             <RowDefinition Height="0.5*"/>
+             <RowDefinition Height="0.5*"/>
+             <RowDefinition/>
+             <RowDefinition Height="0.5*"/>
+             <RowDefinition Height="0.75*"/>
+        </Grid.RowDefinitions>
+         <Grid.ColumnDefinitions>
+             <ColumnDefinition/>
+             <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Name:" Grid.Row="0"/>
+        <Label Content="Creator:" Grid.Row="1"/>
+        <Label Content="Condition:" Grid.Row="2"/>
+          <Label Content="Price:" Grid.Row="3"/>
+          <Label Content="{Binding Name}" Grid.Row="0" Grid.Column="1"/>
+          <Label Content="{Binding Creator}" Grid.Row="1" Grid.Column="1"/>
+          <Label Content="{Binding Condition}" Grid.Row="2" Grid.Column="1"/>
+          <Label Content="{Binding Price}" Grid.Row="3" Grid.Column="1"/>
+        <ItemsControl ItemsSource="{Binding GalleryPaintings}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Image Source="{Binding CardImage}"
+                       Stretch="UniformToFill"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"/>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+         <Label  Content="{Binding PaintingNumber}" Grid.Row="5" Grid.ColumnSpan="2" HorizontalAlignment="Center"/>
+         <Button Command="{Binding PreviousCommand}" IsEnabled="{Binding NotFirst}" Content="Previous" Grid.Row="6" Grid.Column="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalAlignment="Stretch" VerticalContentAlignment="Center"/>
+         <Button Command="{Binding NextCommand}" IsEnabled="{Binding NotLast}" Content="Next" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalAlignment="Stretch" VerticalContentAlignment="Center"/>
+     </Grid>
+</UserControl>
